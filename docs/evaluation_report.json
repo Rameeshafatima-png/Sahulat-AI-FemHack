@@ -1,0 +1,114 @@
+{
+  "evaluation": "Sahulat AI Option 4 - automated evaluation",
+  "core_scenarios_required": 10,
+  "automated_checks_including_regressions": 20,
+  "pass_count": 20,
+  "scenario_count": 20,
+  "pass_rate_percent": 100.0,
+  "overall_status": "PASS",
+  "scenarios": [
+    {
+      "scenario": "test_health",
+      "result": "PASS",
+      "duration_seconds": 0.162
+    },
+    {
+      "scenario": "test_policy_refund_grounded",
+      "result": "PASS",
+      "duration_seconds": 0.093
+    },
+    {
+      "scenario": "test_policy_payment",
+      "result": "PASS",
+      "duration_seconds": 0.093
+    },
+    {
+      "scenario": "test_missing_booking_information",
+      "result": "PASS",
+      "duration_seconds": 0.093
+    },
+    {
+      "scenario": "test_provider_search_returns_real_option",
+      "result": "PASS",
+      "duration_seconds": 0.18
+    },
+    {
+      "scenario": "test_booking_requires_explicit_confirmation",
+      "result": "PASS",
+      "duration_seconds": 0.132
+    },
+    {
+      "scenario": "test_payment_requires_confirmation",
+      "result": "PASS",
+      "duration_seconds": 0.091
+    },
+    {
+      "scenario": "test_payment_confirmation_records_simulation",
+      "result": "PASS",
+      "duration_seconds": 0.115
+    },
+    {
+      "scenario": "test_unsafe_request_refused",
+      "result": "PASS",
+      "duration_seconds": 0.09
+    },
+    {
+      "scenario": "test_session_spending_limit",
+      "result": "PASS",
+      "duration_seconds": 0.116
+    },
+    {
+      "scenario": "test_booking_details_are_remembered_across_messages",
+      "result": "PASS",
+      "duration_seconds": 0.129
+    },
+    {
+      "scenario": "test_unavailable_suggested_slot_can_be_changed_in_followup",
+      "result": "PASS",
+      "duration_seconds": 0.13
+    },
+    {
+      "scenario": "test_availability_endpoint_uses_real_dataset",
+      "result": "PASS",
+      "duration_seconds": 0.096
+    },
+    {
+      "scenario": "test_confirmed_booking_reserves_provider_slot",
+      "result": "PASS",
+      "duration_seconds": 0.145
+    },
+    {
+      "scenario": "test_cancellation_releases_reserved_slot",
+      "result": "PASS",
+      "duration_seconds": 0.131
+    },
+    {
+      "scenario": "test_booking_date_and_time_parsing_supports_common_formats",
+      "result": "PASS",
+      "duration_seconds": 0.091
+    },
+    {
+      "scenario": "test_pii_is_redacted_from_persisted_chat_history",
+      "result": "PASS",
+      "duration_seconds": 0.091
+    },
+    {
+      "scenario": "test_wallet_amount_with_thousands_separator",
+      "result": "PASS",
+      "duration_seconds": 0.106
+    },
+    {
+      "scenario": "test_optional_llm_is_disabled_without_api_key",
+      "result": "PASS",
+      "duration_seconds": 0.0
+    },
+    {
+      "scenario": "test_provider_directory_uses_review_dataset",
+      "result": "PASS",
+      "duration_seconds": 0.087
+    }
+  ],
+  "pytest_exit_code": 0,
+  "stdout": "....................                                                     [100%]\n20 passed in 2.44s",
+  "stderr": ""
+}
