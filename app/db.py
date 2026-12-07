@@ -2,10 +2,16 @@ from __future__ import annotations
 import csv, json, sqlite3
 from pathlib import Path
 from datetime import datetime
+import os
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'clean'
-DB_PATH = ROOT / 'sahulat.db'
+DB_PATH = Path(
+    os.environ.get(
+        "SAHULAT_DB_PATH",
+        "/tmp/sahulat.db" if os.environ.get("VERCEL") else str(ROOT / "sahulat.db")
+    )
+)
 
 SCHEMA = '''
 PRAGMA foreign_keys=ON;
@@ -23,9 +29,18 @@ CREATE TABLE IF NOT EXISTS reviews(review_id TEXT PRIMARY KEY, booking_id TEXT, 
 '''
 
 def connect(path: str | Path | None = None):
-    con=sqlite3.connect(str(path or DB_PATH), check_same_thread=False)
-    con.row_factory=sqlite3.Row
+    db_path = Path(path) if path else DB_PATH
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+
+    con = sqlite3.connect(
+        str(db_path),
+        check_same_thread=False,
+        timeout=30
+    )
+    con.row_factory = sqlite3.Row
+    con.execute("PRAGMA foreign_keys=ON")
     con.executescript(SCHEMA)
+
     return con
 
 def _rows(filename):
